@@ -370,6 +370,9 @@ body.nophotos .im.cap{background-image:none!important}
 .p1 table td.n{width:24%!important}
 .p1 tr.th td.c{text-align:center!important}
 .p1 .fx{margin-top:12px!important}
+.attv{flex:1;min-height:0;display:flex;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff}
+.attv .im{flex:1;background-size:contain!important;background-repeat:no-repeat;background-position:center;height:auto!important}
+.attpg .sec small.pgn{font-weight:500;color:var(--mut);font-size:11px}
 .appf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin:18px auto 26px;padding:12px 18px;max-width:794px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:10px;font-size:13px;color:var(--mut)}
 .appf .t{font-weight:700;color:#fff;background:var(--brand);border-radius:20px;padding:3px 12px;font-size:12px}
 .appf b{color:var(--brand)}.appf a{color:var(--accent);text-decoration:none;font-weight:600}
@@ -505,7 +508,7 @@ body.start .drop h2{color:var(--brand)}
 <div class="tb" role="toolbar" aria-label="أدوات التقرير">
   <div class="brand"><b>تقرير الاستشاري</b><small>لطلب إغلاق رخصة</small></div>
   <div class="grp"><button class="p" id="bImp" title="استيراد تقرير الاستشاري"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>استيراد تقرير الاستشاري</span></button><button class="p" id="bPmt" title="استيراد ملف الرخصة"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.8-1.5 1.8-2 3-2s2.2.5 3 2M14 10h4M14 13h3"/></svg><span>استيراد ملف الرخصة</span></button></div>
-  <div class="grp"><button id="bNew" title="تقرير جديد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg><span>تقرير جديد</span></button><button id="bObs" disabled title="ملاحظة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>ملاحظة</span></button><button id="bXp" disabled title="صفحة صور"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>صفحة صور</span></button></div>
+  <div class="grp"><button id="bNew" title="تقرير جديد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg><span>تقرير جديد</span></button><button id="bObs" disabled title="ملاحظة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>ملاحظة</span></button><button id="bXp" disabled title="صفحة صور"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>صفحة صور</span></button><button id="bAtt" disabled title="إرفاق ملف PDF أو خطاب أو تقرير المختبر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg><span>إرفاق ملف</span></button><input type="file" id="fatt" accept="application/pdf,image/jpeg,image/png" multiple hidden></div>
   <div class="grp"><button id="bTtl" disabled title="عنوان التقرير والجهة الموجّه إليها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span>عنوان التقرير</span></button></div>
   <div class="grp"><button id="bCmp" title="ضغط ملفات للرفع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span>ضغط ملفات</span></button><button id="bXls" disabled title="Excel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>Excel</span></button><button id="bCopy" disabled title="نسخ لـ Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>نسخ لـ Sheets</span></button><button id="bZip" disabled title="الصور ZIP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8M1 3h22v5H1zM10 12h4"/></svg><span>الصور ZIP</span></button></div>
   <div class="grp"><button class="p" id="bPdf" disabled title="تصدير PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M9 15l3 3 3-3"/></svg><span>تصدير PDF</span></button><button id="bPrint" disabled title="طباعة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span>طباعة</span></button></div>
@@ -972,6 +975,20 @@ const xpPage=(r,pi)=>{const x=r.xp[pi],n=x.lay||4,sl=[];
   <div class="xtools no-print"><select data-act2="lay" data-i="${pi}">${LAY.map(([v,t])=>`<option value="${v}" ${n===v?'selected':''}>${t}</option>`).join('')}</select><button data-act="xpup" data-i="${pi}" ${pi?'':'disabled'} title="تحريك للأعلى">▲</button><button data-act="xpdn" data-i="${pi}" ${pi<r.xp.length-1?'':'disabled'} title="تحريك للأسفل">▼</button><button data-act="xpadd" data-i="${pi}">➕ صفحة بعدها</button><button class="del" data-act="delxp" data-i="${pi}">🗑 حذف الصفحة</button></div></div>
   <div class="xg l${n}">${sl.join('')}</div>${ftr(r,false)}</section>`};
 const newXP=()=>({title:'صور التنفيذ في الموقع',lay:4,ph:[]});
+/* ---------- attachments: letters, lab reports and other PDFs, appended as report pages ---------- */
+const ATT_KINDS=['تقرير المختبر','خطاب','محضر استلام','شهادة','مخطط','مرفق آخر'];
+const attPages=r=>(r.att||[]).map((a,ai)=>a.pages.map((src,pi)=>`<section class="page attpg">${hdr('Attachment','رخصة '+esc(r.meta.lic))}<div class="xp-h"><div class="sec">مرفق ${ai+1}: <span contenteditable data-f="att.${ai}.title">${esc(a.title)}</span>${a.pages.length>1?` <small class="pgn">— صفحة ${pi+1} من ${a.pages.length}</small>`:''}</div>${pi===0?`<div class="xtools no-print"><button data-act="attup" data-i="${ai}" ${ai?'':'disabled'} title="تحريك للأعلى">▲</button><button data-act="attdn" data-i="${ai}" ${ai<r.att.length-1?'':'disabled'} title="تحريك للأسفل">▼</button><button class="del" data-act="delatt" data-i="${ai}">🗑 حذف المرفق</button></div>`:''}</div><div class="attv"><span class="im" data-fit="contain" style="background-image:url('${src}')"></span></div>${ftr(r,false)}</section>`).join('')).join('');
+async function addAttachments(files){const r=reports[cur];if(!r)return;const say=t=>$('#st').textContent=t;
+  for(const f of [...files]){
+    const guess=/lab|مختبر|test|نتائج/i.test(f.name)?'تقرير المختبر':/letter|خطاب/i.test(f.name)?'خطاب':'';
+    const v=await dlg({title:'إرفاق ملف بالتقرير',text:`الملف: ${esc(f.name)}`,fields:[{label:'نوع المرفق',options:[...(guess?[[guess,guess]]:[]),...ATT_KINDS.filter(k=>k!==guess).map(k=>[k,k])]},{label:'عنوان المرفق (اختياري)',value:'',ph:'مثال: نتائج اختبار دمك الأسفلت'}],ok:'إرفاق'});
+    if(!v)continue;
+    try{say(`جارٍ تجهيز ${f.name}…`);const pages=await pagesOf(f,say);
+      const imgs=pages.slice(0,30).map(p=>{const k=Math.min(1,1800/Math.max(p.cv.width,p.cv.height));return scaledCanvas(p.cv,k).toDataURL('image/jpeg',.88)});
+      r.att.push({title:v[1]?`${v[0]} — ${v[1]}`:v[0],pages:imgs});touch();render();
+      say(`✓ أُرفق "${v[0]}" (${imgs.length} صفحة) في نهاية التقرير${pages.length>30?' — أول 30 صفحة فقط':''}`);
+      setTimeout(()=>[...document.querySelectorAll('.attpg')].pop()?.scrollIntoView({behavior:'smooth'}),60)}
+    catch(e){say('تعذّر إرفاق '+f.name+': '+(e.message||e))}}}
 function paginate(r){
   const P=$('#pages'),z=P.style.zoom;P.style.zoom=1;
   const fit=P.querySelector('.p1 .fit');const p1=P.querySelector('.p1');p1.className='page p1';
@@ -985,7 +1002,7 @@ function paginate(r){
     if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){const l=body.lastElementChild;l.remove();body=mk();body.appendChild(l)}});
   r.xp.forEach((x,i)=>P.insertAdjacentHTML('beforeend',xpPage(r,i)));
   /* full footer (company / department block) on the last report page; photo pages keep the slim footer */
-  const lastPg=()=>[...P.querySelectorAll('.page:not(.xpg)')].pop();
+  const lastPg=()=>[...P.querySelectorAll('.page:not(.xpg):not(.attpg)')].pop();
   const setFull=pg=>{pg.querySelector('footer').outerHTML=ftr(r,true)};
   if(blocks.length){
     let last=lastPg();setFull(last);
@@ -995,17 +1012,18 @@ function paginate(r){
   } else {setFull(p1);for(const c of ['c1','c2','c3']){if(fit.scrollHeight<=fit.clientHeight+1)break;p1.classList.add(c)}}
   P.querySelectorAll('.xpg').forEach(x=>P.appendChild(x));
   {let after=p1;P.querySelectorAll('.xpg').forEach(x=>{after.after(x);after=x})}
+  P.insertAdjacentHTML('beforeend',attPages(r));
   const pg=P.querySelectorAll('.page');pg.forEach((e,k)=>{e.querySelectorAll('.pn').forEach(x=>x.textContent=k+1);e.querySelectorAll('.pt').forEach(x=>x.textContent=pg.length)});
   P.style.zoom=z;
 }
 function render(){
   Object.values(reports).forEach(r=>{r.gen=r.gen||[];r.meta=r.meta||{};if(!r.meta.upload)r.meta.upload=today();
     {const ll=parseLL(r.meta.coords),mu=parseLL(r.meta.mapUrl);if(ll&&(!r.meta.mapUrl||(mu&&(Math.abs(mu.lat-ll.lat)>1e-5||Math.abs(mu.lng-ll.lng)>1e-5))))r.meta.mapUrl=gmap(ll.lat,ll.lng)}normDates(r);
-    r.xp=(r.xp||[]).map(x=>({...x,lay:x.lay||(x.ph.length>4?6:4)}));
+    r.att=r.att||[];r.xp=(r.xp||[]).map(x=>({...x,lay:x.lay||(x.ph.length>4?6:4)}));
     if(!r.v3){const g=(r.gen||[]).map(x=>({src:x.src,cap:x.cap&&x.cap!=='صورة عامة للموقع'?x.cap:'',q:'',st:''}));r.xp=[...chunk('صور عامة للموقع',g),...(r.xp.length?r.xp:chunk('الصور المرفقة',[]))];r.gen=[];r.v3=1}r.cl=r.cl&&r.cl.length?r.cl:NEWQ();r.obs=r.obs||[]});
   const ids=Object.keys(reports);
   $('#chips').innerHTML=ids.map(id=>`<span class="chip ${id===cur?'on':''}" data-act="pick" data-id="${id}">رخصة ${esc(id)} <s data-act="delrep" data-id="${id}">✕</s></span>`).join('');
-  ['bXls','bCopy','bZip','bPdf','bPrint','bObs','bXp','bTtl'].forEach(b=>$('#'+b).disabled=!ids.length);
+  ['bXls','bCopy','bZip','bPdf','bPrint','bObs','bXp','bTtl','bAtt'].forEach(b=>$('#'+b).disabled=!ids.length);
   if(!cur||!reports[cur]){cur=ids[0]||null}
   $('#pages').innerHTML=cur?pagesHTML(reports[cur]):`<div class="drop" id="dz"><h2>📥 اسحب هنا تقرير الاستشاري أو ملف الرخصة (PDF)</h2><div>يتعرّف النظام على نوع الملف تلقائياً – أو اضغط "تقرير جديد" للتعبئة اليدوية</div></div>`;
   document.body.classList.toggle('start',!cur);
@@ -1023,7 +1041,8 @@ async function save(r){
   try{
     if(AS){for(const k of ['before','after'])for(const o of r.obs)for(let j=0;j<o[k].length;j++)o[k][j]=await up(o[k][j]);
       for(const g of r.gen||[])g.src=await up(g.src);
-      for(const x of r.xp||[])for(const p of x.ph)p.src=await up(p.src)}
+      for(const x of r.xp||[])for(const p of x.ph)p.src=await up(p.src);
+      for(const a of r.att||[])for(let j=0;j<a.pages.length;j++)a.pages[j]=await up(a.pages[j])}
     await DB.doc('reports/'+r.id).set({json:JSON.stringify(r),updated:r.updated});$('#st').textContent='✓ تمت المزامنة '+new Date().toLocaleTimeString('en-GB');
   }catch(e){$('#st').textContent='تعذّرت المزامنة: '+(e.code||e.message)}
 }
@@ -1092,6 +1111,8 @@ document.addEventListener('click',async e=>{
   else if(act==='cl'){const c=r.cl[d.i];c.st={ok:'no',no:'na',na:'ok'}[c.st];touch();render()}
   else if(act==='delobs'){if(await confirmBox('حذف هذه الملاحظة؟','حذف')){r.obs.splice(d.i,1);touch();render()}}
   else if(act==='delxp'){const x=r.xp[+d.i];if(!x.ph.length||await confirmBox(`حذف صفحة الصور هذه وما فيها (${x.ph.length} صورة)؟`,'حذف')){r.xp.splice(+d.i,1);touch();render()}}
+  else if(act==='delatt'){if(await confirmBox(`حذف المرفق "${r.att[+d.i].title}" من التقرير؟`,'حذف')){r.att.splice(+d.i,1);touch();render()}}
+  else if(act==='attup'||act==='attdn'){const i=+d.i,j=act==='attup'?i-1:i+1;if(j<0||j>=r.att.length)return;[r.att[i],r.att[j]]=[r.att[j],r.att[i]];touch();render()}
   else if(act==='xpadd'){r.xp.splice(+d.i+1,0,newXP());touch();render()}
   else if(act==='xpup'||act==='xpdn'){const i=+d.i,j=act==='xpup'?i-1:i+1;if(j<0||j>=r.xp.length)return;[r.xp[i],r.xp[j]]=[r.xp[j],r.xp[i]];touch();render()}
   else if(act==='delpmt'){if(await confirmBox('إزالة بطاقة بيانات الترخيص من التقرير؟','إزالة')){r.permit=null;touch();render()}}
@@ -1232,7 +1253,9 @@ const bgSrc=el=>{const m=(el.style.backgroundImage||'').match(/url\(["']?(.*?)["
 async function captureReport(pg,tick){const out=[];
   for(let i=0;i<pg.length;i++){tick&&tick(i);const page=pg[i],pr=page.getBoundingClientRect(),k=595.28/pr.width,photos=[];
     for(const el of page.querySelectorAll('.im')){const src=bgSrc(el),r=el.getBoundingClientRect();if(!src||r.width<4||r.height<4)continue;
-      try{photos.push({img:await loadImg(src),x:(r.left-pr.left)*k,y:(r.top-pr.top)*k,w:r.width*k,h:r.height*k});el.classList.add('cap')}catch(e){}}
+      try{const img=await loadImg(src);let x=(r.left-pr.left)*k,y=(r.top-pr.top)*k,w=r.width*k,h=r.height*k,doc=false;
+        if(el.dataset.fit==='contain'){const s=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;x+=(w-dw)/2;y+=(h-dh)/2;w=dw;h=dh;doc=true}
+        photos.push({img,x,y,w,h,doc});el.classList.add('cap')}catch(e){}}
     const links=[...page.querySelectorAll('a[href^="http"]')].map(a=>{const r=a.getBoundingClientRect();return r.width&&r.height?{x:(r.left-pr.left)*k,y:(r.top-pr.top)*k,w:r.width*k,h:r.height*k,url:a.href}:null}).filter(Boolean);
     document.body.classList.add('nophotos');
     try{out.push({cv:await html2canvas(page,{scale:3,useCORS:true,backgroundColor:'#fff'}),photos,links})}
@@ -1243,7 +1266,7 @@ function photoCanvas(ph,dpi){const W=Math.max(8,Math.round(ph.w/72*dpi)),H=Math.
   const c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(ph.img,sx,sy,sw,sh,0,0,ow,oh);return c}
 function buildReportPdf(pages,L){const d=new jspdf.jsPDF({unit:'pt',format:'a4',compress:true});
   pages.forEach((p,i)=>{if(i)d.addPage('a4','p');d.addImage(scaledCanvas(p.cv,L.ts).toDataURL('image/jpeg',L.tq),'JPEG',0,0,595.28,841.89,undefined,'FAST');
-    for(const ph of p.photos)d.addImage(photoCanvas(ph,L.dpi).toDataURL('image/jpeg',L.pq),'JPEG',ph.x,ph.y,ph.w,ph.h,undefined,'FAST');
+    for(const ph of p.photos){const dpi=ph.doc?Math.max(L.dpi*1.15,135):L.dpi,q=ph.doc?Math.max(L.pq,.72):L.pq;d.addImage(photoCanvas(ph,dpi).toDataURL('image/jpeg',q),'JPEG',ph.x,ph.y,ph.w,ph.h,undefined,'FAST')}
     for(const l of p.links||[])d.link(l.x,l.y,l.w,l.h,{url:l.url})});
   return d.output('blob')}
 /* QR images for the permit's verification link and the work-site location */
@@ -1253,6 +1276,7 @@ function qrImg(t){if(!t)return '';if(QRC[t])return QRC[t];if(window.qrcode){try{
   loadQRGen().then(()=>{if(cur&&!document.activeElement?.isContentEditable)render()}).catch(()=>{});return ''}
 
 $('#bPrint').onclick=()=>print();
+$('#bAtt').onclick=()=>$('#fatt').click();$('#fatt').onchange=e=>{addAttachments(e.target.files);e.target.value=''};
 $('#bTtl').onclick=async()=>{const r=reports[cur];if(!r)return;const m=r.meta;
   const v=await dlg({title:'عنوان التقرير والجهة الموجّه إليها',text:'يُحفظ العنوان ويُطبَّق على كل التقارير والرخص حتى تغيّره مرة أخرى. يظهر في رأس كل الصفحات وفي التذييل.',
     fields:[{label:'نموذج عنوان جاهز',options:[['','— دون تغيير —'],...TITLES.map((t,i)=>[String(i),t[0]])]},{label:'عنوان التقرير (عربي)',value:rTitle()},{label:'العنوان بالإنجليزية',value:rTitleEn()},{label:'موجّه إلى (اختياري)',value:rTo(),ph:'مثال: مركز مشاريع البنية التحتية بمنطقة الرياض'}],ok:'تطبيق'});
