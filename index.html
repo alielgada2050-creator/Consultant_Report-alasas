@@ -522,7 +522,11 @@ const LOGO_P='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfYAAADKCAYAAABXJGLe
 const TITLE='تقرير الاستشاري لطلب إغلاق رخصة', TITLE_EN='Consultant Report for Permit Closure Request';
 const TITLES=[['تقرير الاستشاري لطلب إغلاق رخصة','Consultant Report for Permit Closure Request'],['تقرير معالجة ملاحظات الاستشاري','Consultant Observations Closure Report'],['تقرير إغلاق رخصة حفر','Excavation Permit Closure Report'],['تقرير الأعمال التصحيحية','Corrective Actions Report'],['تقرير فحص الموقع وإغلاق الأعمال','Site Inspection and Works Closure Report']];
 const curMeta=()=>(reports[cur]&&reports[cur].meta)||{};
-const rTitle=()=>curMeta().title||TITLE, rTitleEn=()=>curMeta().titleEn||TITLE_EN;
+/* the report title is a standing choice: it applies to every report until it is changed again */
+let TSET={};try{TSET=JSON.parse(localStorage.getItem('rptTitle')||'{}')||{}}catch{}
+function saveTitle(t){TSET=t;try{localStorage.setItem('rptTitle',JSON.stringify(t))}catch{}
+  if(DB)DB.doc('settings/reportTitle').set({json:JSON.stringify(t),updated:Date.now()}).catch(()=>{})}
+const rTitle=()=>TSET.title||TITLE, rTitleEn=()=>TSET.titleEn||TITLE_EN, rTo=()=>TSET.to||'';
 if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -922,7 +926,7 @@ const f=(r,k,cls='')=>{
   const PHS={length:'اكتب الطول بالمتر',width:'بالمتر',depth:'بالمتر',waste:'بالمتر المكعب',closeNo:'رقم الطلب',visit:'سنة-شهر-يوم',contract:'كود العقد'};
   const lg=String(r.meta[k]||'').length>26?' long':'';
   return `<div class="f ${cls}${lg}"><b>${LBL[k]}</b><span contenteditable data-f="meta.${k}"${PHS[k]?` data-ph="${PHS[k]}"`:''}>${esc(r.meta[k])}</span>${dim}${src}${k==='end'?vchip(r.meta.end):''}${k==='length'&&r.meta.length?'<em class="unit">م</em>':''}</div>`};
-const hdr=(s,b)=>`<header><div class="lg-r"><img class="rc" src="${LOGO_R}"></div><div class="ttl"><h1 contenteditable data-f="meta.title">${esc(rTitle())}</h1><small>${esc(s)}</small>${curMeta().to?`<div class="to">موجّه إلى: <b>${esc(curMeta().to)}</b></div>`:''}<span class="badge">${esc(b)}</span></div><div class="lg-l"><img class="se" src="${LOGO_S}"><span class="sep"></span><img class="pdc" src="${LOGO_P}"></div></header>`;
+const hdr=(s,b)=>`<header><div class="lg-r"><img class="rc" src="${LOGO_R}"></div><div class="ttl"><h1 contenteditable data-f="meta.title">${esc(rTitle())}</h1><small>${esc(s)}</small>${rTo()?`<div class="to">موجّه إلى: <b>${esc(rTo())}</b></div>`:''}<span class="badge">${esc(b)}</span></div><div class="lg-l"><img class="se" src="${LOGO_S}"><span class="sep"></span><img class="pdc" src="${LOGO_P}"></div></header>`;
 /* ---------- dates: everything shown as YYYY-MM-DD ---------- */
 const isoOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>isoOf(new Date());
@@ -1026,7 +1030,8 @@ async function save(r){
 async function initCaps(){
   try{const c=window.claude;if(!c)return;
     [DB,AS,DL,AI]=await Promise.all(['db','assets','downloads','sample'].map(n=>c.use(n).catch(()=>null)));
-    if(DB){$('#st').textContent='مزامنة مشتركة';DB.collection('reports').onSnapshot(s=>{
+    if(DB){try{DB.doc('settings/reportTitle').onSnapshot(d=>{try{const t=JSON.parse(d.data()?.json||'null');if(t&&JSON.stringify(t)!==JSON.stringify(TSET)){TSET=t;try{localStorage.setItem('rptTitle',JSON.stringify(t))}catch{}if(!document.activeElement?.isContentEditable)render()}}catch{}},()=>{})}catch(e){}
+    $('#st').textContent='مزامنة مشتركة';DB.collection('reports').onSnapshot(s=>{
       let ch=false;s.docs.forEach(d=>{try{const r=JSON.parse(d.data()?.json||'null');if(r&&(!reports[r.id]||r.updated>reports[r.id].updated)){reports[r.id]=r;ch=true}}catch{}});
       if(ch&&!document.activeElement?.isContentEditable)render();
     })}}catch(e){}
@@ -1094,7 +1099,7 @@ document.addEventListener('click',async e=>{
   else if(act==='delrep'){e.stopPropagation();if(await confirmBox('حذف الرخصة '+d.id+' من القائمة؟','حذف')){delete reports[d.id];if(DB)DB.doc('reports/'+d.id).delete().catch(()=>{});render()}}
 });
 document.addEventListener('focusout',e=>{const t=e.target.closest?.('[data-f]');if(!t||!reports[cur])return;const k=t.dataset.f.split('.').pop();
-  if(k==='title'){const r=reports[cur],v=norm(t.textContent);r.meta.title=v&&v!==TITLE?v:'';touch();return render()}
+  if(k==='title'){const v=norm(t.textContent);saveTitle({...TSET,title:v&&v!==TITLE?v:''});return render()}
   if(k==='length'||k==='waste'){const r=reports[cur],v=digits(t.textContent).replace(/[^\d.]/g,'');r.meta[k]=v?String(+v):'';touch();return render()}
   if(k==='coords'||k==='mapUrl'){const r=reports[cur],v=t.textContent.trim(),ll=parseLL(v);if(ll)setLoc(r,ll,'manual');else if(k==='mapUrl'&&/^https?:\/\//.test(v))r.meta.mapUrl=v;else if(k==='mapUrl'&&v&&!/^https?:/.test(v)&&/maps|goo\.gl/.test(v))r.meta.mapUrl='https://'+v;touch();return render()}
   if([...MDATES,...PDATES,'date'].includes(k)){const v=toISO(t.textContent);if(v&&v!==t.textContent){t.textContent=v;t.dispatchEvent(new Event('input',{bubbles:true}));render()}}});
@@ -1249,10 +1254,10 @@ function qrImg(t){if(!t)return '';if(QRC[t])return QRC[t];if(window.qrcode){try{
 
 $('#bPrint').onclick=()=>print();
 $('#bTtl').onclick=async()=>{const r=reports[cur];if(!r)return;const m=r.meta;
-  const v=await dlg({title:'عنوان التقرير والجهة الموجّه إليها',text:'غيّر عنوان التقرير ليناسب الجهة التي سيُرفع إليها. يظهر العنوان في رأس كل الصفحات وفي التذييل.',
-    fields:[{label:'نموذج عنوان جاهز',options:[['','— دون تغيير —'],...TITLES.map((t,i)=>[String(i),t[0]])]},{label:'عنوان التقرير (عربي)',value:m.title||TITLE},{label:'العنوان بالإنجليزية',value:m.titleEn||TITLE_EN},{label:'موجّه إلى (اختياري)',value:m.to||'',ph:'مثال: مركز مشاريع البنية التحتية بمنطقة الرياض'}],ok:'تطبيق'});
+  const v=await dlg({title:'عنوان التقرير والجهة الموجّه إليها',text:'يُحفظ العنوان ويُطبَّق على كل التقارير والرخص حتى تغيّره مرة أخرى. يظهر في رأس كل الصفحات وفي التذييل.',
+    fields:[{label:'نموذج عنوان جاهز',options:[['','— دون تغيير —'],...TITLES.map((t,i)=>[String(i),t[0]])]},{label:'عنوان التقرير (عربي)',value:rTitle()},{label:'العنوان بالإنجليزية',value:rTitleEn()},{label:'موجّه إلى (اختياري)',value:rTo(),ph:'مثال: مركز مشاريع البنية التحتية بمنطقة الرياض'}],ok:'تطبيق'});
   if(!v)return;let [pre,t,te,to]=v;if(pre!==''){[t,te]=TITLES[+pre]}
-  m.title=t&&t!==TITLE?norm(t):'';m.titleEn=te&&te!==TITLE_EN?norm(te):'';m.to=norm(to||'');touch();render();$('#st').textContent='✓ تم تحديث عنوان التقرير'};
+  saveTitle({title:t&&t!==TITLE?norm(t):'',titleEn:te&&te!==TITLE_EN?norm(te):'',to:norm(to||'')});render();$('#st').textContent='✓ تم حفظ عنوان التقرير لكل الرخص حتى تغيّره'};
 $('#bCmp').onclick=openCompressor;
 /* ---------- photo editor: rotate, straighten, flip, mirror, crop (frame), zoom ---------- */
 const imgRef=(r,k,i,j)=>k==='gen'?{get:()=>r.gen[j].src,set:v=>{r.gen[j].src=v}}:k==='xp'?{get:()=>r.xp[i].ph[j].src,set:v=>{r.xp[i].ph[j].src=v}}:{get:()=>r.obs[i][k][j],set:v=>{r.obs[i][k][j]=v}};
