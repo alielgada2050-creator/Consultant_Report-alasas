@@ -809,12 +809,18 @@ function permitFromText(pages){
   return o;
 }
 const clean=v=>{v=norm(v||'');return isPH(v)?'':formalAr(v)};
+/* consultant: the company name only, e.g. "شركة التصميم الفني للاستشارات الهندسية" (no legal form, branch, CR number, English or extra lines) */
+const shortCo=v=>{let t=norm(String(v||'')).replace(/\([^)]*\)/g,' ');
+  t=t.split(/\s*[\n|\/–—\-،,]\s*/).map(x=>x.trim()).find(x=>/[\u0600-\u06FF]{3}/.test(x))||t;
+  t=t.replace(/[A-Za-z][A-Za-z.&'\s]*/g,' ').replace(/(?<=^|\s)(?:شخص\s*واحد|ذات\s*مسؤولية\s*محدودة|ذ\.?\s*م\.?\s*م\.?|مساهمة\s*مقفلة|مساهمة\s*مبسطة|شركة\s*مساهمة|مهنية|فرع\s+\S+|سجل\s*تجاري)(?=\s|$)/g,' ').replace(/[\d٠-٩]+/g,' ');
+  t=t.replace(/الفنى/g,'الفني').replace(/الهندسيه/g,'الهندسية').replace(/للاستشارات\s*الهندسية[\s\S]*$/,'للاستشارات الهندسية').replace(/\s+/g,' ').trim();
+  return t.replace(/\s*(?:شركة|و)$/,'').trim()||norm(String(v||''))};
 function applyData(r,d,src){
   for(const k of ['status','type','method','connection','subService','digType','permitKind'])if(d[k]&&isLat(d[k]))d[k]=en2ar(d[k]);
   const m=r.meta,set=(k,v,force)=>{v=clean(v);if(v&&(force||!m[k]))m[k]=v};
   const isPermit=src==='permit';
   set('lic',d.lic);set('end',toISO(d.end),isPermit);set('issue',toISO(d.activation||d.issue),isPermit);if(isPermit)m.upload=today();set('authority',d.owner);
-  set('contractor',d.contractor);set('consultant',d.consultant);set('lab',d.lab);
+  set('contractor',d.contractor);set('consultant',shortCo(clean(d.consultant)));set('lab',d.lab);
   {const t=clean(d.type).replace(/^ترخيص\s*/,'').replace(/^عادية$/,'عادي').replace(/^طارئة$/,'طارئ');if(t)set('type','ترخيص '+t,isPermit)}
   for(const k of ['closeNo','contract','visit','result','extra'])set(k,d[k]);
   /* trench dimensions: a value printed on the permit (or report) replaces the default 0.20 × 0.60 */
@@ -1126,7 +1132,7 @@ function paginate(r){
 function render(){
   Object.values(reports).forEach(r=>{r.gen=r.gen||[];r.meta=r.meta||{};if(!r.meta.upload)r.meta.upload=today();
     {const ll=parseLL(r.meta.coords),mu=parseLL(r.meta.mapUrl);if(ll&&(!r.meta.mapUrl||(mu&&(Math.abs(mu.lat-ll.lat)>1e-5||Math.abs(mu.lng-ll.lng)>1e-5))))r.meta.mapUrl=gmap(ll.lat,ll.lng)}normDates(r);
-    r.att=r.att||[];r.xp=(r.xp||[]).map(x=>({...x,lay:x.lay||(x.ph.length>4?6:4)}));
+    if(!r.meta.coS){if(r.meta.consultant)r.meta.consultant=shortCo(r.meta.consultant);r.meta.coS=1}r.att=r.att||[];r.xp=(r.xp||[]).map(x=>({...x,lay:x.lay||(x.ph.length>4?6:4)}));
     if(!r.v3){const g=(r.gen||[]).map(x=>({src:x.src,cap:x.cap&&x.cap!=='صورة عامة للموقع'?x.cap:'',q:'',st:''}));r.xp=[...chunk('صور عامة للموقع',g),...(r.xp.length?r.xp:chunk('الصور المرفقة',[]))];r.gen=[];r.v3=1}r.cl=r.cl&&r.cl.length?r.cl:NEWQ();r.obs=r.obs||[]});
   const ids=Object.keys(reports);
   $('#chips').innerHTML=ids.map(id=>`<span class="chip ${id===cur?'on':''}" data-act="pick" data-id="${id}">رخصة ${esc(id)} <s data-act="delrep" data-id="${id}">✕</s></span>`).join('');
